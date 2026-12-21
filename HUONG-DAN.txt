@@ -1,0 +1,33 @@
+BẢO KOUT – ENGLISH
+IELTS SPEAKING • 20 MOCK TESTS
+
+ĐƯA LÊN GITHUB PAGES
+1. Giải nén ZIP. Tạo repository mới, chẳng hạn IELTS-Speaking. Dùng repo Public nếu bạn dùng GitHub Free và đồng ý công khai các tệp website.
+2. Vào Code → Add file → Upload files. Kéo toàn bộ NỘI DUNG đã giải nén vào cùng lúc, bao gồm 3 thư mục audio, fonts và stt. Không tải riêng ZIP. Tệp index.html phải nằm ngay cạnh app.js ở thư mục gốc. Giữ nguyên chữ hoa, chữ thường và tên thư mục. Commit vào main.
+3. Vào Settings → Pages → Deploy from a branch → main → /(root) → Save. Không cần tạo Release. Mở đường dẫn HTTPS mà Pages cung cấp sau khi build xong.
+4. Thử Test 01, cấp quyền micro, nói một câu rồi nghe lại. Thử cả trên điện thoại. Nếu không thấy chữ, kiểm tra xem stt/whisper/onnx có đủ 3 tệp, gồm hai phần .a và .b của decoder. Giữ nguyên cả hai, không tự ghép.
+5. Muốn chạy thử tại máy tính có Python, mở terminal ở thư mục chứa index.html và chạy python -m http.server 8000. Truy cập http://localhost:8000. Không mở bằng cách nhấp đúp index.html.
+
+HỌC VIÊN
+• Dùng trình duyệt mới, mở trực tiếp bằng Chrome, Edge hoặc Safari. Giữ màn hình mở và tránh đổi ứng dụng trong khi thi. Cho phép micro sau khi bấm Ready. Khi micro đang mở, trang chỉ giữ mẫu âm thanh trong lượt ghi. Đeo tai nghe để giảm tiếng vọng.
+• Nghe lại, hiện hoặc ẩn đề rồi bấm Ghi âm. Nói khi thấy “Đang ghi”. Bấm Dừng và nghe lại. Ghi lại thay thế lượt trước nếu thu được âm thanh. Tiếp theo sẽ phát câu mới.
+• Part 2 có một phút chuẩn bị sau khi nghe thẻ. Có thể bấm Bắt đầu sớm. Sau tiếng chuông và lời mời nói, trang tự ghi tối đa hai phút. Có thể dừng sớm hoặc ghi lại. Câu hỏi phụ vẫn bấm ghi âm thủ công.
+• Bấm Hoàn tất sau câu cuối, đóng lời mời đăng ký rồi xem lại cả 15 bản ghi. Đợi máy chép xong trước khi sửa. Nếu bạn tự sửa, nội dung của bạn sẽ được ưu tiên. Nếu chép thiếu, hãy nghe lại và bổ sung đúng lời đã nói. Whisper có thể nhận sai tên riêng, giọng hoặc tiếng ồn. Không sửa ngữ pháp của bản gốc trước khi chấm.
+• Bấm Sao chép bài & prompt, dán vào cuộc trò chuyện mới trong ChatGPT cá nhân. Nếu có dữ liệu riêng tư, hãy ẩn danh trước khi gửi. ChatGPT cần hỗ trợ tạo tệp để có PDF tải xuống. Không có tệp âm thanh trong văn bản đã sao chép. Chỉ số 3 tiêu chí chỉ dùng cho luyện tập. Phát âm không được chấm, độ trôi chảy chỉ suy ra một phần.
+• Tải lại, đóng trang hoặc về trang chủ sẽ xoá bản ghi và bản chép của phiên. Dấu hoàn thành lưu cục bộ trên trình duyệt này nếu cho phép localStorage. Không có tài khoản, đồng bộ hoặc máy chủ chấm. Website không tự gửi bài sang ChatGPT.
+
+KỸ THUẬT
+• Mỗi đề có một giọng cố định. Test 01–05 dùng bf_emma, am_michael, af_heart, bm_george, af_bella. Nhóm kế tiếp luân phiên lại và điều chỉnh nhẹ tốc độ. Kokoro-82M v1.0 INT8 qua kokoro-onnx. Mỗi tệp audio/testN.js gói 15 lượt nói, 6 lời dẫn và tiếng chuông, phát từ MP3. Không phải mua API.
+• Whisper tiny.en định lượng chạy cục bộ trong Web Worker bằng Transformers.js và ONNX Runtime Web. Lần đầu dùng cần tải khoảng 53 MB tài nguyên nhận dạng, chưa kể audio. Trình duyệt có thể lưu đệm. Dữ liệu được xử lý theo đoạn gần 25 giây hoặc khi dừng, nên câu ngắn thường chỉ có chữ sau khi dừng. Trên thiết bị yếu, hãy đợi thêm hoặc tự nhập nếu nhận dạng lỗi. Nếu không có âm thanh, kiểm tra HTTPS, quyền micro, tên thư mục và việc tải đủ gói đề.
+• tests.js chứa câu hỏi, report.js chứa hướng dẫn chấm, studio.js và mic.js xử lý âm thanh, app.js điều khiển giao diện. Chỉnh đề trong tests.js cần cập nhật audio tương ứng.
+• Chủ đề tự soạn tham khảo The IELTS Workshop, dự đoán tháng 9–12/2026. Không phải bộ đề thi chính thức. Cấu trúc 9 + 1 + 1 + 4 là lựa chọn riêng cho bộ luyện này.
+https://onthiielts.com.vn/bo-de-du-doan-ielts-speaking-forecast-2026/
+https://ielts.org/take-a-test/test-types/ielts-general-training-test/ielts-general-training-format-speaking
+https://ielts.org/cdn/ielts-guides/ielts-speaking-band-descriptors.pdf
+
+THÀNH PHẦN
+Kokoro https://huggingface.co/hexgrad/Kokoro-82M
+Whisper https://huggingface.co/Xenova/whisper-tiny.en
+Transformers.js 2.17.2 https://github.com/huggingface/transformers.js
+ONNX Runtime https://github.com/microsoft/onnxruntime
+Be Vietnam Pro và Font Awesome Free 6.7.2. Giấy phép nằm trong fonts/ và stt/.
