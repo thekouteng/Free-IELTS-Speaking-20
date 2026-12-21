@@ -7,9 +7,13 @@ env.backends.onnx.wasm.numThreads=1
 env.backends.onnx.wasm.proxy=false
 const original=self.fetch.bind(self)
 self.fetch=async (url,...options)=>{
- if(!String(url).endsWith('decoder_model_merged_quantized.onnx'))return original(url,...options)
- const parts=await Promise.all(['.a','.b'].map(async ext=>{
- const r=await original(url+ext);if(!r.ok)throw Error('decoder');return r.blob()
+ const path=String(url)
+ const partsCount=path.endsWith('decoder_model_merged_quantized.onnx')?8:path.endsWith('encoder_model_quantized.onnx')?2:0
+ if(!partsCount)return original(url,...options)
+ const parts=await Promise.all(Array.from({length:partsCount},async (_,i)=>{
+ const r=await original(path+'.part'+i+'.bin')
+ if(!r.ok)throw Error('Missing model chunk '+i)
+ return r.blob()
  }))
  const blob=new Blob(parts)
  return new Response(blob,{headers:{'Content-Length':String(blob.size)}})
